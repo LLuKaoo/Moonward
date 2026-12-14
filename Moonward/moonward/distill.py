@@ -26,7 +26,7 @@ from .distillation import (
 )
 from .train import train_one_epoch
 
-CHECKPOINT_FORMAT = "lanyue_nac_distillation_v1"
+CHECKPOINT_FORMAT = "moonward_nac_distillation_v1"
 
 
 def get_args_parser():
@@ -44,7 +44,7 @@ def get_args_parser():
         required=True,
         help="Path to a NAC JSON configuration (distillation, nac_data, training).",
     )
-    parser.add_argument("--output-dir", type=Path, default=Path("outputs/lanyue_nac"))
+    parser.add_argument("--output-dir", type=Path, default=Path("outputs/moonward_nac"))
     parser.add_argument("--resume", type=Path)
     parser.add_argument("--device", choices=["cuda", "cpu"], default="cuda")
     parser.add_argument("--batch-size", type=int)

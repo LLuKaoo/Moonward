@@ -11,12 +11,12 @@ from pathlib import Path
 
 import numpy as np
 
-from lanyue.data.shards import (
+from moonward.data.shards import (
     iter_tar_samples,
     modality_signature,
     validate_ce2_anchor_modalities,
 )
-from lanyue.data.transforms import FiveModalTransform
+from moonward.data.transforms import FiveModalTransform
 
 
 def validate(root):
@@ -30,7 +30,7 @@ def validate(root):
     declared_shards = summary.get("shard_counts")
     transform = FiveModalTransform()
     observed_signatures, observed_shards = Counter(), Counter()
-    with tempfile.TemporaryDirectory(prefix="lanyue-validation-") as temp:
+    with tempfile.TemporaryDirectory(prefix="moonward-validation-") as temp:
         database = sqlite3.connect(str(Path(temp) / "samples.sqlite"))
         database.execute(
             "CREATE TABLE samples (sample_id TEXT PRIMARY KEY, shard TEXT, split TEXT, signature TEXT, observed INTEGER DEFAULT 0)"

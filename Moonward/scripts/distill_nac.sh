@@ -7,10 +7,10 @@ cd "${PROJECT_ROOT}"
 : "${TEACHER_CHECKPOINT:?Set TEACHER_CHECKPOINT to a v2 five-modal checkpoint}"
 PYTHON_BIN="${PYTHON_BIN:-python}"
 : "${CONFIG:?Set CONFIG to an existing NAC distillation JSON configuration}"
-OUTPUT_DIR="${OUTPUT_DIR:-outputs/lanyue_nac}"
+OUTPUT_DIR="${OUTPUT_DIR:-outputs/moonward_nac}"
 NUM_GPUS="${NUM_GPUS:-1}"
 exec "${PYTHON_BIN}" -m torch.distributed.run \
   --standalone --nnodes=1 --nproc-per-node="${NUM_GPUS}" \
-  -m lanyue.distill --config "${CONFIG}" \
+  -m moonward.distill --config "${CONFIG}" \
   --data-root "${DATA_ROOT}" --nac-root "${NAC_ROOT}" \
   --teacher-checkpoint "${TEACHER_CHECKPOINT}" --output-dir "${OUTPUT_DIR}" "$@"

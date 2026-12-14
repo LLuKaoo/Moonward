@@ -1,4 +1,4 @@
-"""Five-modal LANYUE MAE with shared HiViT and spherical geolocation.
+"""Five-modal Moonward MAE with shared HiViT and spherical geolocation.
 
 The patch embeddings, encoder, and reconstruction math are adapted from the
 original lunar pretraining implementation and HiViT. See LICENSE and NOTICE.
@@ -41,7 +41,7 @@ def get_2d_sincos_pos_embed_hw(embed_dim, grid_hw, cls_token=False):
     return pos_embed
 
 
-class LanyueMAE(nn.Module):
+class MoonwardMAE(nn.Module):
     """Reconstruct masked, valid pixels for each available CE2-anchor modality.
 
     Defaults reproduce the five-modal model's base architecture with v2 canvas
@@ -870,6 +870,6 @@ class LanyueMAE(nn.Module):
         }
 
 
-def lanyue_base(**kwargs):
+def moonward_base(**kwargs):
     """Construct the five-modal CE2-anchor v2 HiViT-Base model."""
-    return LanyueMAE(**kwargs)
+    return MoonwardMAE(**kwargs)

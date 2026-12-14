@@ -9,8 +9,8 @@ from pathlib import Path
 
 import numpy as np
 
-from lanyue.data.shards import Ce2AnchorWebDataset, discover_signature_shards
-from lanyue.data.transforms import FiveModalTransform
+from moonward.data.shards import Ce2AnchorWebDataset, discover_signature_shards
+from moonward.data.transforms import FiveModalTransform
 
 
 def compute(root, max_samples=None, dem_clip=(-10000.0, 10000.0), sar_clip=None):

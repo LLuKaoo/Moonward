@@ -17,8 +17,8 @@ from pathlib import Path
 
 import numpy as np
 
-from lanyue.data.nac import NAC_FORMAT, NacTransform, NacWebDataset
-from lanyue.data.shards import discover_signature_shards, iter_tar_samples
+from moonward.data.nac import NAC_FORMAT, NacTransform, NacWebDataset
+from moonward.data.shards import discover_signature_shards, iter_tar_samples
 from .build_ce2_anchor_v2 import SignatureShardWriter
 
 

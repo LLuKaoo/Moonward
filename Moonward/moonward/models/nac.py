@@ -5,11 +5,11 @@ from __future__ import annotations
 import torch
 from torch.nn import functional as F
 
-from .mae import LanyueMAE
+from .mae import MoonwardMAE
 from ..data.shards import CE2_ANCHOR_V2_LAYOUTS, ModalityLayout
 
 
-class LanyueNAC(LanyueMAE):
+class MoonwardNAC(MoonwardMAE):
     """Extend the v2 model with a native-resolution NAC reconstruction branch."""
 
     accepts_nac_only = True
@@ -144,6 +144,6 @@ class LanyueNAC(LanyueMAE):
         return total_loss, {}, {}
 
 
-def lanyue_nac(**kwargs):
+def moonward_nac(**kwargs):
     """Construct a v2 student with the NAC extension."""
-    return LanyueNAC(**kwargs)
+    return MoonwardNAC(**kwargs)

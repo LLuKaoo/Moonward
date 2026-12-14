@@ -1,9 +1,9 @@
-# LANYUE-Bench
+# Moonward-Bench
 
-LANYUE-Bench comprises 12 downstream datasets for lunar geomorphological
+Moonward-Bench comprises 12 downstream datasets for lunar geomorphological
 perception, cross-source correspondence and geoscientific characterization.
 
-![LANYUE-Bench task overview](../assets/lanyue-bench-overview.png)
+![Moonward-Bench task overview](../assets/moonward-bench-overview.png)
 
 The seven new datasets are available on [Hugging Face][bench-all]. Each dataset
 is distributed as a separate TAR archive.
@@ -23,20 +23,20 @@ is distributed as a separate TAR archive.
 | LunarSCC | 600 | Mini-RF CPR | 224 × 224 | Crater model-age group classification | [Download][lunarscc] |
 | LunarPSRC | 406 | CE-2 DOM / LROC WAC | 512 × 512 | Permanently shadowed region identification | [Download][lunarpsrc] |
 
-Sample counts refer to the versions used in LANYUE-Bench. Registration counts
+Sample counts refer to the versions used in Moonward-Bench. Registration counts
 image pairs; retrieval counts crater identities.
 
 Public datasets are linked to their original data releases or publications.
 
 <!-- Published dataset downloads. -->
-[bench-all]: https://huggingface.co/datasets/LLukaoo/LANYUE-bench
-[mslcd]: https://huggingface.co/datasets/LLukaoo/LANYUE-bench/resolve/main/archives/MSLCD.tar?download=true
-[odplcd-seg]: https://huggingface.co/datasets/LLukaoo/LANYUE-bench/resolve/main/archives/ODPLCD-Seg.tar?download=true
-[lunarosr]: https://huggingface.co/datasets/LLukaoo/LANYUE-bench/resolve/main/archives/LunarOSR.tar?download=true
-[lunaricr]: https://huggingface.co/datasets/LLukaoo/LANYUE-bench/resolve/main/archives/LunarICR.tar?download=true
-[lunarsac]: https://huggingface.co/datasets/LLukaoo/LANYUE-bench/resolve/main/archives/LunarSAC.tar?download=true
-[lunarscc]: https://huggingface.co/datasets/LLukaoo/LANYUE-bench/resolve/main/archives/LunarSCC.tar?download=true
-[lunarpsrc]: https://huggingface.co/datasets/LLukaoo/LANYUE-bench/resolve/main/archives/LunarPSRC.tar?download=true
+[bench-all]: https://huggingface.co/datasets/LLukaoo/Moonward-bench
+[mslcd]: https://huggingface.co/datasets/LLukaoo/Moonward-bench/resolve/main/archives/MSLCD.tar?download=true
+[odplcd-seg]: https://huggingface.co/datasets/LLukaoo/Moonward-bench/resolve/main/archives/ODPLCD-Seg.tar?download=true
+[lunarosr]: https://huggingface.co/datasets/LLukaoo/Moonward-bench/resolve/main/archives/LunarOSR.tar?download=true
+[lunaricr]: https://huggingface.co/datasets/LLukaoo/Moonward-bench/resolve/main/archives/LunarICR.tar?download=true
+[lunarsac]: https://huggingface.co/datasets/LLukaoo/Moonward-bench/resolve/main/archives/LunarSAC.tar?download=true
+[lunarscc]: https://huggingface.co/datasets/LLukaoo/Moonward-bench/resolve/main/archives/LunarSCC.tar?download=true
+[lunarpsrc]: https://huggingface.co/datasets/LLukaoo/Moonward-bench/resolve/main/archives/LunarPSRC.tar?download=true
 
 <!-- Original dataset and publication sources. -->
 [odplcd-paper]: https://www.nssdc.ac.cn/nssdc_zh/html/siteinfo.html?439d18ee-a8a8-4feb-86c9-39db28b15fd5

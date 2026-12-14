@@ -9,7 +9,7 @@ from pathlib import Path
 import torch
 from torch import nn
 
-from .models import lanyue_base, lanyue_nac
+from .models import moonward_base, moonward_nac
 
 BRANCH_ROOTS = (
     "patch_embeds",
@@ -102,15 +102,15 @@ def checkpoint_digest(path):
 
 def build_teacher_student(path, nac_meters_per_pixel=1.0):
     checkpoint = torch.load(path, map_location="cpu", weights_only=True)
-    if checkpoint.get("format") != "lanyue_ce2_anchor_v2":
+    if checkpoint.get("format") != "moonward_ce2_anchor_v2":
         raise ValueError(
-            "NAC distillation requires a LANYUE CE2-anchor v2 five-modal checkpoint."
+            "NAC distillation requires a Moonward CE2-anchor v2 five-modal checkpoint."
         )
     config = checkpoint["config"]
-    teacher = lanyue_base(**config["model"])
+    teacher = moonward_base(**config["model"])
     teacher.load_state_dict(checkpoint["model"], strict=True)
     teacher.requires_grad_(False).eval()
-    student = lanyue_nac(nac_meters_per_pixel=nac_meters_per_pixel, **config["model"])
+    student = moonward_nac(nac_meters_per_pixel=nac_meters_per_pixel, **config["model"])
     incompatible = student.load_state_dict(checkpoint["model"], strict=False)
     if (
         incompatible.unexpected_keys

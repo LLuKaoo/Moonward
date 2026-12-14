@@ -17,7 +17,7 @@ from torch.nn.parallel import DistributedDataParallel
 
 from .data.loader import SignatureLoader
 from .data.transforms import FiveModalTransform
-from .models import lanyue_base
+from .models import moonward_base
 
 
 def get_args_parser():
@@ -29,7 +29,7 @@ def get_args_parser():
         help="Path to a pretraining JSON configuration (model, data, training).",
     )
     parser.add_argument("--data-root", required=True, type=Path)
-    parser.add_argument("--output-dir", type=Path, default=Path("outputs/lanyue_base"))
+    parser.add_argument("--output-dir", type=Path, default=Path("outputs/moonward_base"))
     parser.add_argument("--resume", type=Path)
     parser.add_argument("--device", default="cuda", choices=["cpu", "cuda"])
     parser.add_argument("--batch-size", type=int)
@@ -82,7 +82,7 @@ def save_checkpoint(path, model, optimizer, scaler, completed_epoch, config):
         scaler=scaler.state_dict(),
         epoch=completed_epoch,
         config=config,
-        format="lanyue_ce2_anchor_v2",
+        format="moonward_ce2_anchor_v2",
     )
     temporary = path.with_suffix(".pth.tmp")
     torch.save(payload, temporary)
@@ -91,8 +91,8 @@ def save_checkpoint(path, model, optimizer, scaler, completed_epoch, config):
 
 def load_checkpoint(path, model, optimizer, scaler, config):
     checkpoint = torch.load(path, map_location="cpu", weights_only=True)
-    if checkpoint.get("format") != "lanyue_ce2_anchor_v2":
-        raise ValueError("Resume expects a LANYUE v2 training checkpoint.")
+    if checkpoint.get("format") != "moonward_ce2_anchor_v2":
+        raise ValueError("Resume expects a Moonward v2 training checkpoint.")
     saved = checkpoint["config"]
     if saved["model"] != config["model"] or saved["data"] != config["data"]:
         raise ValueError("Model/data configuration differs from the resume checkpoint.")
@@ -232,7 +232,7 @@ def main(args):
             prefetch_factor=settings["prefetch_factor"],
             seed=seed,
         )
-        model = lanyue_base(**config["model"]).to(device)
+        model = moonward_base(**config["model"]).to(device)
         effective_batch = settings["batch_size"] * settings["accum_iter"] * world
         base_lr = settings["blr"] * effective_batch / 256
         optimizer = torch.optim.AdamW(
@@ -258,7 +258,7 @@ def main(args):
                 json.dumps(config, indent=2) + "\n"
             )
             print(
-                f"LANYUE: {sum(p.numel() for p in model.parameters()):,} parameters; effective batch={effective_batch}",
+                f"Moonward: {sum(p.numel() for p in model.parameters()):,} parameters; effective batch={effective_batch}",
                 flush=True,
             )
         raw_model = model

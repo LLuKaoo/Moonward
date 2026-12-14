@@ -1,4 +1,4 @@
-# Moonward: A Lunar Foundation Model for Unified Representation Learning
+# Moonward: Toward a Versatile Foundation Model for Understanding the Moon’s Surface
 
 Moonward learns transferable representations from heterogeneous lunar observations
 to support lunar science and exploration. This repository provides the model

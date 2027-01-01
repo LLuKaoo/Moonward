@@ -28,10 +28,9 @@ class MoonwardNAC(MoonwardMAE):
             sizes.setdefault("nac", sizes["ce2_dom"])
             kwargs["modality_img_sizes"] = sizes
         decoder_depths = dict(kwargs.get("modality_decoder_depths") or {})
-        decoder_depths.setdefault(
-            "nac", decoder_depths.get("ce2_dom", kwargs.get("decoder_depth", 6))
-        )
-        kwargs["modality_decoder_depths"] = decoder_depths
+        if "ce2_dom" in decoder_depths:
+            decoder_depths.setdefault("nac", decoder_depths["ce2_dom"])
+            kwargs["modality_decoder_depths"] = decoder_depths
         super().__init__(**kwargs)
         self.last_aux_losses = {}
 

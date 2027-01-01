@@ -10,6 +10,7 @@ import torch
 from torch import nn
 
 from .models import moonward_base, moonward_nac
+from .models.mae import pretraining_model_kwargs
 
 BRANCH_ROOTS = (
     "patch_embeds",
@@ -102,15 +103,12 @@ def checkpoint_digest(path):
 
 def build_teacher_student(path, nac_meters_per_pixel=1.0):
     checkpoint = torch.load(path, map_location="cpu", weights_only=True)
-    if checkpoint.get("format") != "moonward_ce2_anchor_v2":
-        raise ValueError(
-            "NAC distillation requires a Moonward CE2-anchor v2 five-modal checkpoint."
-        )
+    model_kwargs = pretraining_model_kwargs(checkpoint)
     config = checkpoint["config"]
-    teacher = moonward_base(**config["model"])
+    teacher = moonward_base(**model_kwargs)
     teacher.load_state_dict(checkpoint["model"], strict=True)
     teacher.requires_grad_(False).eval()
-    student = moonward_nac(nac_meters_per_pixel=nac_meters_per_pixel, **config["model"])
+    student = moonward_nac(nac_meters_per_pixel=nac_meters_per_pixel, **model_kwargs)
     incompatible = student.load_state_dict(checkpoint["model"], strict=False)
     if (
         incompatible.unexpected_keys

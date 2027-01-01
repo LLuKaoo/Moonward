@@ -49,6 +49,18 @@ Training configurations are supplied externally through `--config`; this directo
 does not bundle a `configs/` folder. A pretraining JSON must contain `model`,
 `data` and `training` sections with the required run settings.
 
+By default, each modality draws an independent Bernoulli gate for every
+sample and patch (`saliency_mask_granularity="patch"`). The selection score
+is $Q_{n,i}^{(m)} = U_{n,i}^{(m)} - \alpha B_{n,i}^{(m)} S_{n,i}^{(m)}$,
+where $B_{n,i}^{(m)} \sim \mathrm{Bernoulli}(\eta)$, with
+$\eta = 0.5$ and $\alpha = 0.7$ by default. Patches with the lowest scores
+are kept visible.
+
+All reconstruction decoders, including Mini-RF and NAC, default to four
+blocks. Explicit model settings override these defaults. Resuming pretraining
+or initializing distillation from an older teacher preserves its decoder
+depths and masking granularity.
+
 ```bash
 python -m moonward.train \
   --data-root /data/ce2_anchor_v2 \

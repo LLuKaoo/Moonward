@@ -18,6 +18,7 @@ from torch.nn.parallel import DistributedDataParallel
 from .data.loader import SignatureLoader
 from .data.transforms import FiveModalTransform
 from .models import moonward_base
+from .models.mae import pretraining_model_kwargs
 
 
 def get_args_parser():
@@ -82,6 +83,12 @@ def save_checkpoint(path, model, optimizer, scaler, completed_epoch, config):
         scaler=scaler.state_dict(),
         epoch=completed_epoch,
         config=config,
+        resolved_model_settings={
+            "saliency_mask_granularity": model.saliency_mask_granularity,
+            "modality_decoder_depths": {
+                name: len(blocks) for name, blocks in model.decoder_blocks.items()
+            },
+        },
         format="moonward_ce2_anchor_v2",
     )
     temporary = path.with_suffix(".pth.tmp")
@@ -90,7 +97,9 @@ def save_checkpoint(path, model, optimizer, scaler, completed_epoch, config):
 
 
 def load_checkpoint(path, model, optimizer, scaler, config):
-    checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+    checkpoint = path if isinstance(path, dict) else torch.load(
+        path, map_location="cpu", weights_only=True
+    )
     if checkpoint.get("format") != "moonward_ce2_anchor_v2":
         raise ValueError("Resume expects a Moonward v2 training checkpoint.")
     saved = checkpoint["config"]
@@ -232,7 +241,12 @@ def main(args):
             prefetch_factor=settings["prefetch_factor"],
             seed=seed,
         )
-        model = moonward_base(**config["model"]).to(device)
+        resume = None
+        model_kwargs = config["model"]
+        if args.resume:
+            resume = torch.load(args.resume, map_location="cpu", weights_only=True)
+            model_kwargs = pretraining_model_kwargs(resume)
+        model = moonward_base(**model_kwargs).to(device)
         effective_batch = settings["batch_size"] * settings["accum_iter"] * world
         base_lr = settings["blr"] * effective_batch / 256
         optimizer = torch.optim.AdamW(
@@ -244,10 +258,11 @@ def main(args):
             "cuda", enabled=settings["amp"] and device.type == "cuda"
         )
         start_epoch = (
-            load_checkpoint(args.resume, model, optimizer, scaler, config)
-            if args.resume
+            load_checkpoint(resume, model, optimizer, scaler, config)
+            if resume is not None
             else 0
         )
+        del resume
         if start_epoch >= settings["epochs"]:
             raise ValueError(
                 f"Checkpoint has already completed {start_epoch} epochs; increase epochs to continue."

@@ -58,7 +58,7 @@ class MoonwardMAE(nn.Module):
         depths=(2, 2, 20),
         num_heads=8,
         decoder_embed_dim=512,
-        decoder_depth=6,
+        decoder_depth=4,
         decoder_num_heads=16,
         modality_decoder_depths=None,
         modality_img_sizes=None,
@@ -68,7 +68,7 @@ class MoonwardMAE(nn.Module):
         saliency_masking=True,
         saliency_mask_prob=0.5,
         saliency_mask_strength=0.7,
-        saliency_mask_granularity="sample",
+        saliency_mask_granularity="patch",
         metadata_drop_prob=0.7,
         scale_drop_prob=0.0,
         modality_embed_drop_prob=0.0,
@@ -277,7 +277,6 @@ class MoonwardMAE(nn.Module):
             }
         )
         decoder_depths = {name: decoder_depth for name in self.modalities}
-        decoder_depths["minirf_sar"] = 2
         if modality_decoder_depths is not None:
             if set(modality_decoder_depths) - set(self.modalities):
                 raise ValueError("Unknown modality in modality_decoder_depths.")
@@ -710,6 +709,7 @@ class MoonwardMAE(nn.Module):
             saliency_patch_scores = self._normalize_patch_scores(
                 saliency_patch_scores, valid_bool
             )
+            # Draw B[n, i] independently for each patch unless sample gating is requested.
             gate_length = L if self.saliency_mask_granularity == "patch" else 1
             use_saliency = (
                 torch.rand(N, gate_length, device=device) < self.saliency_mask_prob
@@ -868,6 +868,24 @@ class MoonwardMAE(nn.Module):
             }
             for name in active_modalities
         }
+
+
+def pretraining_model_kwargs(checkpoint):
+    """Recover the architecture and masking policy used by a five-modal run."""
+    if checkpoint.get("format") != "moonward_ce2_anchor_v2":
+        raise ValueError("Expected a Moonward CE2-anchor v2 five-modal checkpoint.")
+    kwargs = dict(checkpoint["config"]["model"])
+    if "resolved_model_settings" in checkpoint:
+        kwargs.update(checkpoint["resolved_model_settings"])
+    else:
+        # Older checkpoints saved only user overrides, with a separate SAR default.
+        kwargs.setdefault("saliency_mask_granularity", "sample")
+        kwargs.setdefault("decoder_depth", 6)
+        kwargs["modality_decoder_depths"] = {
+            "minirf_sar": 2,
+            **(kwargs.get("modality_decoder_depths") or {}),
+        }
+    return kwargs
 
 
 def moonward_base(**kwargs):
